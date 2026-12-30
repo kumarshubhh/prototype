@@ -1,26 +1,85 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-primary: #1746A2;
+  --brand-primary-dark: #10347A;
+  --brand-breaking: #E31B32;
+  --brand-navy: #101828;
+  --brand-surface: #F5F7FB;
+  --background: #F5F7FB;
+  --foreground: #101828;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand-primary: #1746A2;
+  --color-brand-primary-dark: #10347A;
+  --color-brand-breaking: #E31B32;
+  --color-brand-navy: #101828;
+  --color-brand-surface: #F5F7FB;
+  --font-sans: var(--font-jakarta), var(--font-devanagari), "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Smooth breaking news ticker */
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 42s linear infinite;
+}
+
+.ticker-track.paused {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Editorial line clamp helpers */
+.editorial-prose p + p {
+  margin-top: 1.15rem;
+}
+
+/* Print optimization for articles */
+@media print {
+  header,
+  footer,
+  nav,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  article {
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
 }
