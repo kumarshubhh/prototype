@@ -25,7 +25,7 @@ export const STORAGE_KEYS = {
   READER_NOTIFS: 'enews24_demo_reader_notifs_v1',
 } as const;
 
-export const DB_VERSION = 2;
+export const DB_VERSION = 3;
 
 export const STATUS_META: Record<
   ArticleStatus,

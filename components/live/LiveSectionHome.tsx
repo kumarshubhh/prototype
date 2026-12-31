@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
 import { useI18n } from '@/i18n/hooks';
+import { LiveBadge } from '@/components/common/LiveBadge';
 import { formatDateTime } from '@/lib/utils/format';
 import { IconClock, IconPlay } from '@/components/common/Icons';
 
@@ -31,12 +32,9 @@ export function LiveSectionHome() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
             <div className="absolute top-3 left-3 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded bg-[#E31B32] px-2.5 py-1 text-[11px] font-black uppercase tracking-widest text-white">
-                <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
-                {t.home.liveBadge}
-              </span>
+              <LiveBadge variant="live" size="sm" />
               {activeLive.isDemoStream && (
-                <span className="rounded bg-black/70 px-2 py-1 text-[10px] font-bold text-amber-300">
+                <span className="inline-flex h-[22px] items-center rounded-full bg-black/75 px-2.5 text-[10px] font-bold uppercase text-amber-300 whitespace-nowrap shrink-0 leading-none">
                   DEMO
                 </span>
               )}

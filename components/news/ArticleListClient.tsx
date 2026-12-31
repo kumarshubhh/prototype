@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { useI18n } from '@/i18n/hooks';
 import { AdBanner, EmptyState } from '@/components/common/CommonUI';
 import { ArticleCard } from '@/components/news/ArticleCard';
 import { IconMapPin, IconSearch } from '@/components/common/Icons';
@@ -26,6 +27,7 @@ export function ArticleListClient({
   accent?: string;
 }) {
   const { db } = useAppStore();
+  const { lang, t } = useI18n();
   const [query, setQuery] = useState(initialQuery);
   const [selectedCat, setSelectedCat] = useState(categorySlug ?? 'all');
   const [selectedDist, setSelectedDist] = useState(districtSlug ?? 'all');
@@ -80,7 +82,7 @@ export function ArticleListClient({
         <h1 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight">{title}</h1>
         {subtitle && <p className="mt-1.5 text-sm text-blue-100/90 max-w-2xl">{subtitle}</p>}
         <p className="mt-3 text-xs font-semibold text-white/80">
-          {filtered.length} published {filtered.length === 1 ? 'article' : 'articles'} found
+          {filtered.length} {t.common.publishedCount}
         </p>
       </div>
 
@@ -95,7 +97,7 @@ export function ArticleListClient({
               setQuery(e.target.value);
               setVisibleCount(9);
             }}
-            placeholder="Filter headlines, topics, tags, or reporter..."
+            placeholder={t.nav.searchPlaceholder}
             className="w-full rounded-lg border border-slate-300 bg-[#F5F7FB] pl-9 pr-3 py-2 text-xs sm:text-sm focus:border-[#1746A2] focus:bg-white focus:outline-none"
           />
         </div>
@@ -105,9 +107,9 @@ export function ArticleListClient({
             onChange={(e) => setSelectedCat(e.target.value)}
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-700"
           >
-            <option value="all">All Categories</option>
+            <option value="all">{t.common.allCategories}</option>
             {db.categories.filter((c) => c.active).map((c) => (
-              <option key={c.id} value={c.slug}>{c.name}</option>
+              <option key={c.id} value={c.slug}>{lang === 'hi' ? c.hindiName || c.name : c.name}</option>
             ))}
           </select>
         )}
@@ -117,9 +119,9 @@ export function ArticleListClient({
             onChange={(e) => setSelectedDist(e.target.value)}
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-700"
           >
-            <option value="all">All Districts</option>
+            <option value="all">{t.common.allDistricts}</option>
             {districtOptions.map((d) => (
-              <option key={d.id} value={d.slug}>{d.name} ({d.state})</option>
+              <option key={d.id} value={d.slug}>{lang === 'hi' ? d.hindiName : d.name} ({d.state})</option>
             ))}
           </select>
         )}
@@ -128,8 +130,8 @@ export function ArticleListClient({
           onChange={(e) => setSortBy(e.target.value as 'latest' | 'popular')}
           className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-[#1746A2]"
         >
-          <option value="latest">Sort: Latest</option>
-          <option value="popular">Sort: Most Popular</option>
+          <option value="latest">{t.common.sortLatest}</option>
+          <option value="popular">{t.common.sortPopular}</option>
         </select>
       </div>
 

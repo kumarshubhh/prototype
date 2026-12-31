@@ -3,6 +3,7 @@
 import React, { useMemo } from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { useI18n } from '@/i18n/hooks';
 import { StatusBadge } from '@/components/common/CommonUI';
 import { AreaViewsChart, BarPublishChart, HorizontalBarList } from '@/components/common/Charts';
 import { formatCompactNumber, formatRelativeTime } from '@/lib/utils/format';
@@ -10,6 +11,7 @@ import { IconArrowUpRight, IconPlus } from '@/components/common/Icons';
 
 export function AdminOverviewClient() {
   const { db } = useAppStore();
+  const { lang, t } = useI18n();
 
   const stats = useMemo(() => {
     const published = db.articles.filter((a) => a.status === 'published');
@@ -76,10 +78,10 @@ export function AdminOverviewClient() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Link href="/admin/news?status=pending" className="rounded-xl bg-[#E31B32] px-4 py-2 text-xs font-bold text-white hover:bg-red-700">
-            Review Pending ({stats.pendingCount})
+            {lang === 'hi' ? `समीक्षा लंबित (${stats.pendingCount})` : `Review Pending (${stats.pendingCount})`}
           </Link>
           <Link href="/admin/news/new" className="inline-flex items-center gap-1 rounded-xl bg-white px-4 py-2 text-xs font-bold text-[#101828] hover:bg-blue-50">
-            <IconPlus size={14} /> Add Article
+            <IconPlus size={14} /> {t.dashboard.adminNav.addNews}
           </Link>
         </div>
       </div>
@@ -87,14 +89,14 @@ export function AdminOverviewClient() {
       {/* 8 KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Total News', value: stats.totalNews, tone: 'text-[#101828]' },
-          { label: 'Published News', value: stats.publishedCount, tone: 'text-emerald-700' },
-          { label: 'Pending Approvals', value: stats.pendingCount, tone: 'text-amber-600' },
-          { label: 'Draft Articles', value: stats.draftCount, tone: 'text-slate-600' },
-          { label: 'Total Reporters', value: stats.reportersCount, tone: 'text-[#1746A2]' },
-          { label: 'Total Categories', value: stats.categoriesCount, tone: 'text-indigo-700' },
-          { label: 'Total Views (Demo)', value: formatCompactNumber(stats.totalViews), tone: 'text-[#E31B32]' },
-          { label: "Today's Visitors", value: formatCompactNumber(stats.todayVisitors), tone: 'text-teal-700' },
+          { label: lang === 'hi' ? 'कुल समाचार' : 'Total News', value: stats.totalNews, tone: 'text-[#101828]' },
+          { label: lang === 'hi' ? 'प्रकाशित समाचार' : 'Published News', value: stats.publishedCount, tone: 'text-emerald-700' },
+          { label: lang === 'hi' ? 'स्वीकृति लंबित' : 'Pending Approvals', value: stats.pendingCount, tone: 'text-amber-600' },
+          { label: lang === 'hi' ? 'ड्राफ़्ट लेख' : 'Draft Articles', value: stats.draftCount, tone: 'text-slate-600' },
+          { label: lang === 'hi' ? 'कुल रिपोर्टर' : 'Total Reporters', value: stats.reportersCount, tone: 'text-[#1746A2]' },
+          { label: lang === 'hi' ? 'कुल श्रेणियाँ' : 'Total Categories', value: stats.categoriesCount, tone: 'text-indigo-700' },
+          { label: lang === 'hi' ? 'कुल व्यूज़ (डेमो)' : 'Total Views (Demo)', value: formatCompactNumber(stats.totalViews), tone: 'text-[#E31B32]' },
+          { label: lang === 'hi' ? 'आज के दर्शक' : "Today's Visitors", value: formatCompactNumber(stats.todayVisitors), tone: 'text-teal-700' },
         ].map((kpi) => (
           <div key={kpi.label} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">{kpi.label}</p>

@@ -6,6 +6,7 @@ import { DashboardShell } from '@/components/layout/DashboardShell';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
 import { useI18n } from '@/i18n/hooks';
 import { ConfirmDialog } from '@/components/common/CommonUI';
+import { LiveBadge } from '@/components/common/LiveBadge';
 import { formatCompactNumber, formatDateTime } from '@/lib/utils/format';
 import { IconEdit, IconPlay, IconPlus, IconTrash } from '@/components/common/Icons';
 
@@ -28,10 +29,7 @@ export default function AdminLivePage() {
               <img src={active.thumbnail} alt="" className="h-24 w-40 rounded-xl object-cover shrink-0 border border-white/15" />
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded bg-[#E31B32] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                    {t.home.liveBadge}
-                  </span>
+                  <LiveBadge variant="live" size="sm" />
                   <span className="text-[11px] text-blue-300 font-semibold">
                     {formatCompactNumber(active.demoViewerCount)} {t.live.simulatedViewers}
                   </span>

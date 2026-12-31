@@ -8,15 +8,15 @@ import { LivePlayer, isValidStreamUrl } from '@/components/live/LivePlayer';
 import type { BroadcastStatus, StreamProvider } from '@/types';
 
 const THUMB_OPTIONS = [
-  { label: 'Studio Breaking', url: '/images/art-studio.svg' },
-  { label: 'Lucknow Capital', url: '/images/art-lucknow.svg' },
-  { label: 'Dehradun Hills', url: '/images/art-dehradun.svg' },
-  { label: 'Varanasi Ghats', url: '/images/art-varanasi.svg' },
-  { label: 'Weather Alert', url: '/images/art-weather.svg' },
-  { label: 'Education Desk', url: '/images/art-education.svg' },
-  { label: 'Business Pulse', url: '/images/art-business.svg' },
-  { label: 'Law & Order', url: '/images/art-crime.svg' },
-  { label: 'Sports Arena', url: '/images/art-sports.svg' },
+  { label: 'Studio Breaking', url: '/images/news/live-studio.jpg' },
+  { label: 'Lucknow Capital', url: '/images/news/lucknow-metro.jpg' },
+  { label: 'Dehradun Hills', url: '/images/news/dehradun-weather.jpg' },
+  { label: 'Varanasi Ghats', url: '/images/news/varanasi-ghats.jpg' },
+  { label: 'Weather Alert', url: '/images/news/dehradun-weather.jpg' },
+  { label: 'Education Desk', url: '/images/news/education-smart.jpg' },
+  { label: 'Business Pulse', url: '/images/news/business-tech.jpg' },
+  { label: 'Law & Order', url: '/images/news/crime-police.jpg' },
+  { label: 'Sports Arena', url: '/images/news/sports-cricket.jpg' },
 ];
 
 export function BroadcastEditorClient({ broadcastId }: { broadcastId?: string }) {
@@ -29,7 +29,7 @@ export function BroadcastEditorClient({ broadcastId }: { broadcastId?: string })
   const [descriptionEn, setDescriptionEn] = useState(existing?.descriptionEn ?? '');
   const [descriptionHi, setDescriptionHi] = useState(existing?.descriptionHi ?? '');
   const [categorySlug, setCategorySlug] = useState(existing?.categorySlug ?? 'politics');
-  const [thumbnail, setThumbnail] = useState(existing?.thumbnail ?? '/images/art-studio.svg');
+  const [thumbnail, setThumbnail] = useState(existing?.thumbnail ?? '/images/news/live-studio.jpg');
   const [provider, setProvider] = useState<StreamProvider>(existing?.provider ?? 'youtube');
   const [streamUrl, setStreamUrl] = useState(existing?.streamUrl ?? 'https://www.youtube.com/embed/aqz-KE-bpKQ');
   const [recordingUrl, setRecordingUrl] = useState(existing?.recordingUrl ?? '');

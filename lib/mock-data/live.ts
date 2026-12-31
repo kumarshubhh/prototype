@@ -10,7 +10,7 @@ export const SEED_BROADCASTS: LiveBroadcast[] = [
     descriptionHi:
       'लखनऊ मेट्रो फेज़-2 स्वीकृति, देहरादून बारिश अलर्ट और यूपी-उत्तराखंड के ज़िलों की ताज़ा जानकारी। (क्लाइंट प्रस्तुति के लिए कॉन्फ़िगर किया गया नमूना डेमो स्ट्रीम।)',
     categorySlug: 'politics',
-    thumbnail: '/images/art-studio.svg',
+    thumbnail: '/images/news/live-studio.jpg',
     provider: 'youtube',
     streamUrl: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
     recordingUrl: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
@@ -33,7 +33,7 @@ export const SEED_BROADCASTS: LiveBroadcast[] = [
     descriptionHi:
       'शिक्षा विशेषज्ञ और ब्यूरो संवाददाता उत्तर प्रदेश में 25,000 डिजिटल क्लासरूम की शुरुआत पर चर्चा करेंगे।',
     categorySlug: 'education',
-    thumbnail: '/images/art-education.svg',
+    thumbnail: '/images/news/education-smart.jpg',
     provider: 'youtube',
     streamUrl: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
     scheduledAt: '2026-12-31T12:30:00.000Z',
@@ -54,7 +54,7 @@ export const SEED_BROADCASTS: LiveBroadcast[] = [
     descriptionHi:
       'देहरादून, चमोली और नैनीताल सहित पहाड़ी ज़िलों में मौसम पूर्वानुमान, सड़क स्थिति और SDRF तैयारी पर शाम का बुलेटिन।',
     categorySlug: 'weather',
-    thumbnail: '/images/art-weather.svg',
+    thumbnail: '/images/news/dehradun-weather.jpg',
     provider: 'hls',
     streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
     scheduledAt: '2026-12-31T15:00:00.000Z',
@@ -75,7 +75,7 @@ export const SEED_BROADCASTS: LiveBroadcast[] = [
     descriptionHi:
       'वाराणसी के 24 ऐतिहासिक घाटों पर AI आधारित डिजिटल हेरिटेज वॉक के शुभारंभ की विशेष रिपोर्ट।',
     categorySlug: 'tourism',
-    thumbnail: '/images/art-varanasi.svg',
+    thumbnail: '/images/news/varanasi-ghats.jpg',
     provider: 'youtube',
     streamUrl: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
     recordingUrl: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
@@ -99,7 +99,7 @@ export const SEED_BROADCASTS: LiveBroadcast[] = [
     descriptionHi:
       'गौतम बुद्ध नगर में सेमीकंडक्टर और ईवी विनिर्माण प्रस्तावों पर संपन्न स्टूडियो चर्चा।',
     categorySlug: 'business',
-    thumbnail: '/images/art-business.svg',
+    thumbnail: '/images/news/business-tech.jpg',
     provider: 'youtube',
     streamUrl: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
     // Intentionally omitted recordingUrl to demonstrate honest unavailable state
@@ -123,7 +123,7 @@ export const SEED_BROADCASTS: LiveBroadcast[] = [
     descriptionHi:
       'लखनऊ, कानपुर, देहरादून और हरिद्वार के लिए नव वर्ष यातायात व सुरक्षा परामर्श हेतु तैयार ड्राफ़्ट प्रसारण।',
     categorySlug: 'crime',
-    thumbnail: '/images/art-crime.svg',
+    thumbnail: '/images/news/crime-police.jpg',
     provider: 'youtube',
     streamUrl: 'https://www.youtube.com/embed/aqz-KE-bpKQ',
     scheduledAt: '2026-12-31T17:00:00.000Z',

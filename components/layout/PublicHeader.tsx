@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
 import { useI18n } from '@/i18n/hooks';
 import { BrandLogo } from '@/components/common/CommonUI';
+import { LiveBadge } from '@/components/common/LiveBadge';
 import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import {
   IconBell,
@@ -147,21 +148,24 @@ export function PublicHeader() {
 
         {/* Right actions */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Prominent Live TV button (pulses red ONLY when broadcast is actively live) */}
+          {/* Prominent Live TV button (uses rock-solid LiveBadge when broadcast is actively live) */}
           <Link
             href="/live"
-            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-2 text-[11px] font-black uppercase tracking-wide transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-full whitespace-nowrap shrink-0 transition-colors ${
               hasLiveBroadcast
-                ? 'bg-[#E31B32] text-white shadow-sm hover:bg-red-700'
-                : 'border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                ? 'hover:opacity-90'
+                : 'border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-100'
             }`}
+            aria-label={t.nav.liveTv}
           >
             {hasLiveBroadcast ? (
-              <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+              <LiveBadge variant="live" size="md" labelOverride={t.nav.liveTv} />
             ) : (
-              <IconVideo size={14} />
+              <>
+                <IconVideo size={14} className="shrink-0" />
+                <span className="hidden sm:inline leading-none">{t.nav.liveTv}</span>
+              </>
             )}
-            <span className="hidden xs:inline">{t.nav.liveTv}</span>
           </Link>
 
           <Link

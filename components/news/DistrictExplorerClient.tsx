@@ -3,10 +3,12 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { useI18n } from '@/i18n/hooks';
 import { IconMapPin, IconSearch } from '@/components/common/Icons';
 
 export function DistrictExplorerClient() {
   const { db } = useAppStore();
+  const { lang, t } = useI18n();
   const [stateTab, setStateTab] = useState<'ALL' | 'UP' | 'UK'>('ALL');
   const [query, setQuery] = useState('');
 
@@ -42,13 +44,15 @@ export function DistrictExplorerClient() {
     <div className="mx-auto max-w-7xl px-4 py-6 space-y-6">
       <div className="rounded-2xl bg-gradient-to-r from-[#101828] via-[#1746A2] to-[#0D9488] p-6 sm:p-8 text-white">
         <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">
-          Complete Regional Coverage
+          {t.brand.coverage}
         </p>
         <h1 className="mt-1 text-2xl sm:text-4xl font-black">
-          All {upCount + ukCount} Districts — UP ({upCount}) & Uttarakhand ({ukCount})
+          {lang === 'hi'
+            ? `सभी ${upCount + ukCount} ज़िले — उत्तर प्रदेश (${upCount}) व उत्तराखंड (${ukCount})`
+            : `All ${upCount + ukCount} Districts — UP (${upCount}) & Uttarakhand (${ukCount})`}
         </h1>
         <p className="mt-2 text-sm text-blue-100 max-w-2xl">
-          Every district has a dedicated dynamic news feed. Search in English or Hindi to jump straight into local reporting.
+          {t.home.districtSubtitle}
         </p>
       </div>
 

@@ -10,24 +10,24 @@ import type { ArticleStatus, StateCode } from '@/types';
 import { IconCheck, IconEye, IconX } from '@/components/common/Icons';
 
 const PRESET_IMAGES = [
-  { label: 'Lucknow Capital', url: '/images/art-lucknow.svg' },
-  { label: 'Dehradun Hills', url: '/images/art-dehradun.svg' },
-  { label: 'Varanasi Ghats', url: '/images/art-varanasi.svg' },
-  { label: 'Politics', url: '/images/art-politics.svg' },
-  { label: 'Crime / Police', url: '/images/art-crime.svg' },
-  { label: 'Education', url: '/images/art-education.svg' },
-  { label: 'Sports', url: '/images/art-sports.svg' },
-  { label: 'Business', url: '/images/art-business.svg' },
-  { label: 'Technology', url: '/images/art-tech.svg' },
-  { label: 'Infrastructure', url: '/images/art-infra.svg' },
-  { label: 'Agriculture', url: '/images/art-agri.svg' },
-  { label: 'Health', url: '/images/art-health.svg' },
-  { label: 'Weather Alert', url: '/images/art-weather.svg' },
-  { label: 'Tourism', url: '/images/art-tourism.svg' },
-  { label: 'Entertainment', url: '/images/art-entertainment.svg' },
-  { label: 'National', url: '/images/art-national.svg' },
-  { label: 'International', url: '/images/art-international.svg' },
-  { label: 'Studio Breaking', url: '/images/art-studio.svg' },
+  { label: 'Lucknow Capital', url: '/images/news/lucknow-metro.jpg' },
+  { label: 'Dehradun Hills', url: '/images/news/dehradun-weather.jpg' },
+  { label: 'Varanasi Ghats', url: '/images/news/varanasi-ghats.jpg' },
+  { label: 'Politics', url: '/images/news/india-politics.jpg' },
+  { label: 'Crime / Police', url: '/images/news/crime-police.jpg' },
+  { label: 'Education', url: '/images/news/education-smart.jpg' },
+  { label: 'Sports', url: '/images/news/sports-cricket.jpg' },
+  { label: 'Business', url: '/images/news/business-tech.jpg' },
+  { label: 'Technology', url: '/images/news/business-tech.jpg' },
+  { label: 'Infrastructure', url: '/images/news/highway-expressway.jpg' },
+  { label: 'Agriculture', url: '/images/news/agriculture-farms.jpg' },
+  { label: 'Health', url: '/images/news/health-hospital.jpg' },
+  { label: 'Weather Alert', url: '/images/news/dehradun-weather.jpg' },
+  { label: 'Tourism', url: '/images/news/varanasi-ghats.jpg' },
+  { label: 'Entertainment', url: '/images/news/sports-cricket.jpg' },
+  { label: 'National', url: '/images/news/india-politics.jpg' },
+  { label: 'International', url: '/images/news/india-politics.jpg' },
+  { label: 'Studio Breaking', url: '/images/news/live-studio.jpg' },
 ];
 
 export function ArticleEditorClient({
@@ -54,7 +54,7 @@ export function ArticleEditorClient({
   const [reporterId, setReporterId] = useState(
     existing?.reporterId ?? currentUser?.reporterId ?? db.reporters[0]?.id ?? 'rep-1'
   );
-  const [featuredImage, setFeaturedImage] = useState(existing?.featuredImage ?? '/images/art-lucknow.svg');
+  const [featuredImage, setFeaturedImage] = useState(existing?.featuredImage ?? '/images/news/lucknow-metro.jpg');
   const [videoUrl, setVideoUrl] = useState(existing?.videoUrl ?? '');
   const [tagsText, setTagsText] = useState((existing?.tags ?? []).join(', '));
   const [language, setLanguage] = useState<'en' | 'hi' | 'bilingual'>(existing?.language ?? 'en');
@@ -114,7 +114,7 @@ export function ArticleEditorClient({
       reporterId,
       reporterName: rep?.name ?? currentUser?.name ?? 'Bureau Reporter',
       featuredImage,
-      galleryImages: [featuredImage, '/images/art-studio.svg'],
+      galleryImages: [featuredImage, '/images/news/live-studio.jpg'],
       altText: altText.trim() || headline.trim(),
       videoUrl: videoUrl.trim() || undefined,
       tags: tags.length ? tags : [categorySlug],

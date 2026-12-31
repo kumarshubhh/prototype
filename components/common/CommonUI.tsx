@@ -80,6 +80,7 @@ export function SectionHeading({
 
 export function AdBanner({ placement, className = '' }: { placement: AdPlacement; className?: string }) {
   const { db } = useAppStore();
+  const { t } = useI18n();
   const ad = db.ads.find((a) => a.placement === placement && a.active);
   if (!ad) return null;
 
@@ -91,7 +92,7 @@ export function AdBanner({ placement, className = '' }: { placement: AdPlacement
       className={`group block overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs hover:shadow-md transition-shadow ${className}`}
     >
       <div className="flex items-center justify-between bg-slate-50 px-3 py-1 border-b border-slate-100">
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Advertisement</span>
+        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{t.home.adLabel}</span>
         <span className="text-[10px] font-medium text-slate-400">{ad.advertiser}</span>
       </div>
       <div className={`relative ${isSidebar ? 'p-3' : 'flex flex-col sm:flex-row items-center gap-4 p-3 sm:p-4'}`}>
@@ -104,11 +105,11 @@ export function AdBanner({ placement, className = '' }: { placement: AdPlacement
           <p className="text-sm sm:text-base font-extrabold text-[#101828] group-hover:text-[#1746A2] transition-colors line-clamp-2">
             {ad.title}
           </p>
-          <p className="text-xs text-slate-500 mt-1">Sponsored by {ad.advertiser} • Click to learn more</p>
+          <p className="text-xs text-slate-500 mt-1">{t.home.sponsoredBy} {ad.advertiser} • {t.home.clickToLearnMore}</p>
         </div>
         {!isSidebar && (
           <span className="shrink-0 rounded-lg bg-[#1746A2] px-4 py-2 text-xs font-bold text-white group-hover:bg-[#E31B32] transition-colors">
-            Explore
+            {t.home.explore}
           </span>
         )}
       </div>

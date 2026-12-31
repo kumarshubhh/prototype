@@ -2,6 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { useI18n } from '@/i18n/hooks';
+import { LiveBadge } from '@/components/common/LiveBadge';
 import type { StreamProvider } from '@/types';
 import { IconAlertTriangle, IconPlay } from '@/components/common/Icons';
 
@@ -112,18 +113,13 @@ export function LivePlayer({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
           <div className="absolute top-3 left-3 flex flex-wrap items-center gap-2">
-            {isLive && (
-              <span className="inline-flex items-center gap-1.5 rounded bg-[#E31B32] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-white shadow">
-                <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                {t.live.liveIndicator}
-              </span>
-            )}
+            {isLive && <LiveBadge variant="live" size="sm" />}
             {isDemoStream && (
-              <span className="rounded bg-black/70 backdrop-blur-sm px-2.5 py-1 text-[10px] font-bold uppercase text-amber-300">
+              <span className="inline-flex h-[22px] items-center rounded-full bg-black/75 backdrop-blur-sm px-2.5 text-[10px] font-bold uppercase text-amber-300 whitespace-nowrap shrink-0 leading-none">
                 DEMO STREAM
               </span>
             )}
-            <span className="rounded bg-black/60 px-2 py-1 text-[10px] font-bold uppercase text-white">
+            <span className="inline-flex h-[22px] items-center rounded-full bg-black/65 px-2.5 text-[10px] font-bold uppercase text-white whitespace-nowrap shrink-0 leading-none">
               {provider}
             </span>
           </div>

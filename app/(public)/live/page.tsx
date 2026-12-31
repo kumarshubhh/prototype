@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
 import { useI18n } from '@/i18n/hooks';
 import { LivePlayer } from '@/components/live/LivePlayer';
+import { LiveBadge } from '@/components/common/LiveBadge';
 import { ArticleCard } from '@/components/news/ArticleCard';
 import { formatCompactNumber, formatDateTime } from '@/lib/utils/format';
 import { IconClock, IconEye, IconShare } from '@/components/common/Icons';
@@ -72,7 +73,7 @@ export default function LivePage() {
               provider="youtube"
               streamUrl=""
               title={t.live.noActiveBroadcast}
-              thumbnail="/images/art-studio.svg"
+              thumbnail="/images/news/live-studio.jpg"
               offlineMode
             />
           )}
@@ -82,14 +83,9 @@ export default function LivePage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 {active ? (
-                  <span className="inline-flex items-center gap-1.5 rounded bg-[#E31B32] px-2.5 py-0.5 text-[10px] font-black uppercase tracking-widest text-white">
-                    <span className="h-1.5 w-1.5 rounded-full bg-white animate-pulse" />
-                    {t.live.liveIndicator}
-                  </span>
+                  <LiveBadge variant="live" size="sm" />
                 ) : (
-                  <span className="rounded bg-slate-200 px-2.5 py-0.5 text-[10px] font-black uppercase text-slate-700">
-                    {t.dashboard.status.offline}
-                  </span>
+                  <LiveBadge variant="offline" size="sm" />
                 )}
                 {active && (
                   <span className="rounded bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold uppercase text-[#1746A2]">
