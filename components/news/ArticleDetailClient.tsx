@@ -138,7 +138,7 @@ export function ArticleDetailClient({ slug }: { slug: string }) {
     datePublished: article.publishedAt ?? article.createdAt,
     dateModified: article.updatedAt,
     author: { '@type': 'Person', name: article.reporterName },
-    publisher: { '@type': 'Organization', name: 'E NEWS 24 UK AND UP' },
+    publisher: { '@type': 'Organization', name: 'G NEWS 24 UK AND UP' },
   };
 
   return (
@@ -243,7 +243,7 @@ export function ArticleDetailClient({ slug }: { slug: string }) {
             <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-slate-200 py-3.5">
               <div className="space-y-0.5 text-xs text-slate-500">
                 <p className="font-bold text-[#101828]">
-                  By <span className="text-[#1746A2]">{article.reporterName}</span> • E NEWS 24 Bureau
+                  By <span className="text-[#1746A2]">{article.reporterName}</span> • G NEWS 24 Bureau
                 </p>
                 <div className="flex flex-wrap items-center gap-3 text-[11px]">
                   <span className="inline-flex items-center gap-1">

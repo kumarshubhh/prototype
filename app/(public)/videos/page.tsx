@@ -31,7 +31,7 @@ function VideosInner() {
     <div className="mx-auto max-w-7xl px-4 py-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b-2 border-[#E31B32] pb-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[#E31B32]">E NEWS 24 Broadcast Desk</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-[#E31B32]">G NEWS 24 Broadcast Desk</p>
           <h1 className="text-2xl sm:text-3xl font-black text-[#101828]">Video News & Ground Reports</h1>
           <p className="text-xs text-slate-500 mt-1">
             Interactive video player simulation (no real live broadcast is running in this demo prototype).

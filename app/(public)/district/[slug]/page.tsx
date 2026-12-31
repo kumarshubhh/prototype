@@ -11,7 +11,7 @@ async function DistrictLoader({ params }: { params: Promise<{ slug: string }> })
       subtitle={
         dist
           ? `${dist.division} Division • ${dist.state === 'UP' ? 'Uttar Pradesh' : 'Uttarakhand'} District Bureau`
-          : 'Hyperlocal district coverage from E NEWS 24 UK AND UP.'
+          : 'Hyperlocal district coverage from G NEWS 24 UK AND UP.'
       }
       stateFilter={dist?.state}
       districtSlug={slug}

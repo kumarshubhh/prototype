@@ -1,6 +1,6 @@
 export const enDictionary = {
   brand: {
-    name: 'E NEWS 24',
+    name: 'G NEWS 24',
     subtitle: 'UK AND UP',
     coverage: '75 UP + 13 UK Districts',
     tagline: 'Trusted regional and national digital news across Uttar Pradesh, Uttarakhand, India & the World.',
@@ -61,7 +61,7 @@ export const enDictionary = {
     photoGallery: 'Photo Gallery',
     more: 'More',
     viewAll: 'View All',
-    appPromoTitle: 'Experience E NEWS 24 Mobile',
+    appPromoTitle: 'Experience G NEWS 24 Mobile',
     appPromoSubtitle: 'Interactive phone preview demonstrating the proposed React Native reader app with dark mode, offline bookmarks & district feeds.',
     launchPreview: 'Launch Phone Preview',
     noArticlesInCategory: 'No articles in this category yet.',
@@ -136,11 +136,11 @@ export const enDictionary = {
     briefingDesc: 'Get top headlines from Lucknow, Dehradun, and your district delivered daily.',
     emailPlaceholder: 'Your email address',
     subscribed: 'Subscribed! Daily morning bulletin will be simulated here.',
-    about: 'About E NEWS 24',
+    about: 'About G NEWS 24',
     contact: 'Contact Editorial Desk',
     advertise: 'Advertise With Us',
     privacy: 'Privacy & Demo Policy',
-    copyright: '© 2026 E NEWS 24 UK AND UP. Frontend-First Client Prototype.',
+    copyright: '© 2026 G NEWS 24 UK AND UP. Frontend-First Client Prototype.',
     demoDisclaimer: 'Demo authentication & LocalStorage persistence — not a production backend.',
   },
   common: {

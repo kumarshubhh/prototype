@@ -53,7 +53,7 @@ export default function MobileAppPreviewPage() {
             Proposed Android App Preview
           </span>
           <h1 className="text-3xl font-black text-[#101828] leading-tight">
-            E NEWS 24 UK & UP Mobile Reader Experience
+            G NEWS 24 UK & UP Mobile Reader Experience
           </h1>
           <p className="text-sm text-slate-600 leading-relaxed">
             This interactive phone frame demonstrates how the proposed <strong>React Native Android application</strong> connects
@@ -98,7 +98,7 @@ export default function MobileAppPreviewPage() {
               <div className="flex items-center justify-between bg-[#1746A2] px-4 py-3 text-white shrink-0">
                 <div>
                   <p className="text-sm font-black tracking-tight">
-                    E NEWS <span className="text-red-300">24</span>
+                    G NEWS <span className="text-red-300">24</span>
                   </p>
                   <p className="text-[9px] uppercase tracking-widest text-blue-200">UK & UP Mobile</p>
                 </div>

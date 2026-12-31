@@ -69,7 +69,7 @@ export function AdminOverviewClient() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-gradient-to-r from-[#101828] to-[#1746A2] p-5 text-white shadow-sm">
         <div>
           <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">Editorial Command Center</p>
-          <h2 className="text-xl font-black mt-0.5">E NEWS 24 UK & UP Operations</h2>
+          <h2 className="text-xl font-black mt-0.5">G NEWS 24 UK & UP Operations</h2>
           <p className="text-xs text-blue-100/85 mt-1">
             Simulated demo analytics • All workflow actions persist in localStorage.
           </p>

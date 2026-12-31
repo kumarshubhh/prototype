@@ -65,8 +65,8 @@ export const SEED_ADS: Advertisement[] = [
   },
   {
     id: 'ad-5',
-    title: 'Promote Your Brand on E NEWS 24 UK & UP',
-    advertiser: 'E NEWS 24 Commercial Desk',
+    title: 'Promote Your Brand on G NEWS 24 UK & UP',
+    advertiser: 'G NEWS 24 Commercial Desk',
     placement: 'footer_banner',
     imageUrl: '/images/art-studio.svg',
     targetUrl: '/advertise',
@@ -297,7 +297,7 @@ export const SEED_GALLERY: GalleryItem[] = [
   { id: 'gal-9', title: 'Rural Heartland Harvest', caption: 'Organic millet farming initiatives in Kumaon hills.', categorySlug: 'agriculture', state: 'UK', districtSlug: 'almora', imageUrl: '/images/art-agri.svg', photographer: 'Harish Joshi', publishedAt: '2026-12-26' },
   { id: 'gal-10', title: 'Telemedicine Outreach', caption: 'Digital healthcare centres connecting remote hill villages.', categorySlug: 'health', state: 'UK', districtSlug: 'haridwar', imageUrl: '/images/art-health.svg', photographer: 'Meera Bisht', publishedAt: '2026-12-25' },
   { id: 'gal-11', title: 'Devbhoomi Yatra Trail', caption: 'Safe corridor checkpoints for winter pilgrims.', categorySlug: 'tourism', state: 'UK', districtSlug: 'chamoli', imageUrl: '/images/art-tourism.svg', photographer: 'Kavita Pant', publishedAt: '2026-12-25' },
-  { id: 'gal-12', title: 'Global News Desk', caption: 'International dispatch graphics from the E NEWS 24 studio.', categorySlug: 'international', state: 'INTERNATIONAL', imageUrl: '/images/art-international.svg', photographer: 'Studio Desk', publishedAt: '2026-12-24' },
+  { id: 'gal-12', title: 'Global News Desk', caption: 'International dispatch graphics from the G NEWS 24 studio.', categorySlug: 'international', state: 'INTERNATIONAL', imageUrl: '/images/art-international.svg', photographer: 'Studio Desk', publishedAt: '2026-12-24' },
 ];
 
 export const SEED_MEDIA: MediaAsset[] = [
@@ -310,7 +310,7 @@ export const SEED_MEDIA: MediaAsset[] = [
   { id: 'med-7', title: 'Sports Match Center', fileName: 'art-sports.svg', type: 'video_thumb', url: '/images/art-sports.svg', dimensions: '800×450', sizeLabel: '21 KB', uploadedBy: 'Imran Khan', uploadedAt: '2026-12-27' },
   { id: 'med-8', title: 'Business Market Pulse', fileName: 'art-business.svg', type: 'banner', url: '/images/art-business.svg', dimensions: '800×450', sizeLabel: '23 KB', uploadedBy: 'Saurabh Yadav', uploadedAt: '2026-12-26' },
   { id: 'med-9', title: 'Tech Future Grid', fileName: 'art-tech.svg', type: 'banner', url: '/images/art-tech.svg', dimensions: '800×450', sizeLabel: '22 KB', uploadedBy: 'Saurabh Yadav', uploadedAt: '2026-12-26' },
-  { id: 'med-10', title: 'E NEWS 24 Studio Card', fileName: 'art-studio.svg', type: 'video_thumb', url: '/images/art-studio.svg', dimensions: '800×450', sizeLabel: '20 KB', uploadedBy: 'Rajesh Sharma', uploadedAt: '2026-12-25' },
+  { id: 'med-10', title: 'G NEWS 24 Studio Card', fileName: 'art-studio.svg', type: 'video_thumb', url: '/images/art-studio.svg', dimensions: '800×450', sizeLabel: '20 KB', uploadedBy: 'Rajesh Sharma', uploadedAt: '2026-12-25' },
   { id: 'med-11', title: 'Weather Alert Desk', fileName: 'art-weather.svg', type: 'image', url: '/images/art-weather.svg', dimensions: '800×450', sizeLabel: '21 KB', uploadedBy: 'Deepak Rawat', uploadedAt: '2026-12-25' },
   { id: 'med-12', title: 'Global Monitor Graphic', fileName: 'art-international.svg', type: 'image', url: '/images/art-international.svg', dimensions: '800×450', sizeLabel: '24 KB', uploadedBy: 'Rajesh Sharma', uploadedAt: '2026-12-24' },
 ];
@@ -365,11 +365,11 @@ export const SEED_HOMEPAGE: HomepageConfig = {
 };
 
 export const SEED_SEO: SeoConfig = {
-  siteName: 'E NEWS 24 UK AND UP',
+  siteName: 'G NEWS 24 UK AND UP',
   tagline: 'Fastest & Most Trusted Regional Digital News Portal',
-  defaultTitle: 'E NEWS 24 UK AND UP | Latest News from Uttar Pradesh, Uttarakhand, India & World',
+  defaultTitle: 'G NEWS 24 UK AND UP | Latest News from Uttar Pradesh, Uttarakhand, India & World',
   defaultDescription: 'Breaking news, live updates, district-wise coverage across all 75 UP and 13 Uttarakhand districts, videos, photo galleries, and analysis.',
-  defaultKeywords: 'E NEWS 24, Uttar Pradesh News, Uttarakhand News, Lucknow News, Dehradun News, UP Districts, Hindi News, India News',
+  defaultKeywords: 'G NEWS 24, Uttar Pradesh News, Uttarakhand News, Lucknow News, Dehradun News, UP Districts, Hindi News, India News',
   canonicalBaseUrl: 'https://enews24ukandup.demo',
   twitterHandle: '@enews24ukup',
   contactEmail: 'editorial@enews24.demo',

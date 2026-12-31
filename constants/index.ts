@@ -1,8 +1,8 @@
 import type { AdPlacement, ArticleStatus, StateCode } from '@/types';
 
 export const BRAND = {
-  name: 'E NEWS 24 UK AND UP',
-  shortName: 'E NEWS 24',
+  name: 'G NEWS 24 UK AND UP',
+  shortName: 'G NEWS 24',
   subtitle: 'UK & UP',
   tagline: 'Fastest & Most Trusted Regional News from Uttar Pradesh, Uttarakhand, India & the World',
   hindiTagline: 'उत्तर प्रदेश, उत्तराखंड, देश और दुनिया की सबसे तेज़ और विश्वसनीय ख़बरें',

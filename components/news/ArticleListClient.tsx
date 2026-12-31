@@ -75,7 +75,7 @@ export function ArticleListClient({
         style={{ background: `linear-gradient(120deg, #101828 0%, ${accent} 100%)` }}
       >
         <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">
-          E NEWS 24 UK AND UP
+          G NEWS 24 UK AND UP
         </p>
         <h1 className="mt-1 text-2xl sm:text-3xl font-black tracking-tight">{title}</h1>
         {subtitle && <p className="mt-1.5 text-sm text-blue-100/90 max-w-2xl">{subtitle}</p>}

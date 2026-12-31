@@ -10,7 +10,7 @@
   <circle cx="600" cy="220" r="36" fill="#E31B32"/><circle cx="600" cy="220" r="72" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="4"/><circle cx="600" cy="220" r="110" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3"/><circle cx="600" cy="220" r="148" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="2"/>
   <rect x="0" y="330" width="800" height="120" fill="rgba(0,0,0,0.42)"/>
   <rect x="40" y="356" width="10" height="58" rx="3" fill="#E31B32"/>
-  <text x="66" y="379" fill="rgba(255,255,255,0.88)" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">E NEWS 24 STUDIO</text>
+  <text x="66" y="379" fill="rgba(255,255,255,0.88)" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="2">G NEWS 24 STUDIO</text>
   <text x="66" y="411" fill="#ffffff" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="30" font-weight="800" letter-spacing="1">BREAKING COVERAGE</text>
-  <text x="755" y="412" text-anchor="end" fill="rgba(255,255,255,0.58)" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800">E NEWS 24</text>
+  <text x="755" y="412" text-anchor="end" fill="rgba(255,255,255,0.58)" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800">G NEWS 24</text>
 </svg>

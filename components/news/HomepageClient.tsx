@@ -149,7 +149,7 @@ export function HomepageClient() {
         </section>
       )}
 
-      {/* DEDICATED LIVE NEWS BROADCAST SECTION */}
+      {/* DEDICATED LIVG NEWS BROADCAST SECTION */}
       <LiveSectionHome />
 
       {/* LATEST NEWS STRIP */}

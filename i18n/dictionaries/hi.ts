@@ -2,7 +2,7 @@ import type { Dictionary } from './en';
 
 export const hiDictionary: Dictionary = {
   brand: {
-    name: 'ई न्यूज़ 24',
+    name: 'जी न्यूज़ 24',
     subtitle: 'यूके एवं यूपी',
     coverage: '75 यूपी + 13 यूके ज़िले',
     tagline: 'उत्तर प्रदेश, उत्तराखंड, देश और दुनिया की सबसे तेज़ और विश्वसनीय डिजिटल ख़बरें।',
@@ -63,7 +63,7 @@ export const hiDictionary: Dictionary = {
     photoGallery: 'फ़ोटो गैलरी',
     more: 'और देखें',
     viewAll: 'सभी देखें',
-    appPromoTitle: 'ई न्यूज़ 24 मोबाइल ऐप अनुभव',
+    appPromoTitle: 'जी न्यूज़ 24 मोबाइल ऐप अनुभव',
     appPromoSubtitle: 'डार्क मोड, ऑफ़लाइन बुकमार्क और ज़िलावार फ़ीड के साथ प्रस्तावित Android ऐप का इंटरैक्टिव प्रीव्यू।',
     launchPreview: 'फ़ोन प्रीव्यू खोलें',
     noArticlesInCategory: 'इस श्रेणी में अभी कोई ख़बर उपलब्ध नहीं है।',
@@ -138,11 +138,11 @@ export const hiDictionary: Dictionary = {
     briefingDesc: 'लखनऊ, देहरादून और अपने ज़िले की प्रमुख सुर्खियाँ रोज़ाना प्राप्त करें।',
     emailPlaceholder: 'आपका ईमेल पता',
     subscribed: 'सब्सक्राइब सफल! दैनिक बुलेटिन यहाँ सिमुलेट किया गया है।',
-    about: 'ई न्यूज़ 24 के बारे में',
+    about: 'जी न्यूज़ 24 के बारे में',
     contact: 'संपादकीय संपर्क',
     advertise: 'हमारे साथ विज्ञापन दें',
     privacy: 'गोपनीयता एवं डेमो नीति',
-    copyright: '© 2026 ई न्यूज़ 24 यूके एवं यूपी। फ्रंटएंड-फर्स्ट क्लाइंट प्रोटोटाइप।',
+    copyright: '© 2026 जी न्यूज़ 24 यूके एवं यूपी। फ्रंटएंड-फर्स्ट क्लाइंट प्रोटोटाइप।',
     demoDisclaimer: 'डेमो प्रमाणीकरण एवं ब्राउज़र LocalStorage डेटा — प्रोडक्शन सर्वर नहीं।',
   },
   common: {

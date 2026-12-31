@@ -13,7 +13,7 @@ export function BrandLogo({ compact = false, dark = false }: { compact?: boolean
   return (
     <Link href="/" className="inline-flex items-center gap-2.5 group shrink-0">
       <div className="relative flex h-10 w-10 items-center justify-center rounded-lg bg-[#1746A2] text-white shadow-sm ring-1 ring-white/15">
-        <span className="font-black text-base tracking-tighter">E</span>
+        <span className="font-black text-base tracking-tighter">G</span>
         <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#E31B32] text-[8px] font-black text-white shadow">
           24
         </span>

@@ -4,7 +4,7 @@ export default function PrivacyPage() {
       <div className="rounded-2xl border border-slate-200 bg-white p-8 space-y-4 text-sm text-slate-700 leading-relaxed">
         <h1 className="text-2xl font-black text-[#101828]">Privacy Policy & Prototype Notice</h1>
         <p>
-          This application is a <strong>frontend-first client demonstration prototype</strong> built for E NEWS 24 UK AND UP.
+          This application is a <strong>frontend-first client demonstration prototype</strong> built for G NEWS 24 UK AND UP.
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-xs">
           <li>All authentication credentials are hardcoded demo accounts for interactive walkthroughs — not production security.</li>

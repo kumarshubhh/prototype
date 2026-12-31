@@ -6,13 +6,13 @@ import { ToastContainer } from '@/components/common/CommonUI';
 
 export const metadata: Metadata = {
   title: {
-    default: 'E NEWS 24 UK AND UP | Latest News from Uttar Pradesh, Uttarakhand, India & World',
-    template: '%s | E NEWS 24 UK AND UP',
+    default: 'G NEWS 24 UK AND UP | Latest News from Uttar Pradesh, Uttarakhand, India & World',
+    template: '%s | G NEWS 24 UK AND UP',
   },
   description:
     'Trusted bilingual (Hindi & English) regional digital news portal covering all 75 Uttar Pradesh and 13 Uttarakhand districts, Live TV broadcasts, national, international, politics, crime, education, sports, and business news.',
   openGraph: {
-    title: 'E NEWS 24 UK AND UP',
+    title: 'G NEWS 24 UK AND UP',
     description: 'Fastest & Most Trusted Bilingual Regional News & Live Broadcasts from UP, Uttarakhand, India & World.',
     type: 'website',
     locale: 'en_IN',

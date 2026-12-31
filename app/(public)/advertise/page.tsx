@@ -6,7 +6,7 @@ export default function AdvertisePage() {
     <div className="mx-auto max-w-5xl px-4 py-10 space-y-6">
       <div className="rounded-2xl bg-gradient-to-r from-[#101828] to-[#1746A2] p-8 text-white">
         <p className="text-[11px] font-bold uppercase tracking-widest text-blue-200">Commercial Desk</p>
-        <h1 className="mt-1 text-3xl font-black">Advertise With E NEWS 24 UK AND UP</h1>
+        <h1 className="mt-1 text-3xl font-black">Advertise With G NEWS 24 UK AND UP</h1>
         <p className="mt-2 text-sm text-blue-100 max-w-2xl">
           Reach high-intent regional readers across Uttar Pradesh and Uttarakhand with managed banner placements controlled directly from our Admin CMS.
         </p>

@@ -263,7 +263,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         return { ok: false, error: 'Please enter a valid email address.' };
       }
       if (db.newsletterEmails.includes(clean)) {
-        return { ok: false, error: 'This email is already subscribed to E NEWS 24 alerts.' };
+        return { ok: false, error: 'This email is already subscribed to G NEWS 24 alerts.' };
       }
       commitDb((prev) => ({
         ...prev,
@@ -321,7 +321,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         views: 0,
         shares: 0,
         readTimeMinutes: estimateReadTime(input.content),
-        seoTitle: input.seoTitle?.trim() || `${input.headline.trim()} | E NEWS 24 UK AND UP`,
+        seoTitle: input.seoTitle?.trim() || `${input.headline.trim()} | G NEWS 24 UK AND UP`,
         seoDescription: input.seoDescription?.trim() || input.summary.trim(),
         scheduledFor: status === 'scheduled' ? input.scheduledFor : undefined,
         publishedAt: status === 'published' ? now : undefined,
