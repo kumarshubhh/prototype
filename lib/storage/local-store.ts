@@ -16,13 +16,25 @@ export function loadDatabase(): AppDatabase {
       saveDatabase(seed);
       return seed;
     }
-    const parsed = JSON.parse(raw) as AppDatabase;
-    if (!parsed || parsed.version !== DB_VERSION || !Array.isArray(parsed.articles)) {
+    const parsed = JSON.parse(raw) as Partial<AppDatabase>;
+    if (!parsed || !Array.isArray(parsed.articles)) {
       const seed = createSeedDatabase();
       saveDatabase(seed);
       return seed;
     }
-    return parsed;
+    if (parsed.version !== DB_VERSION || !Array.isArray(parsed.broadcasts) || !Array.isArray(parsed.liveUpdates)) {
+      const seed = createSeedDatabase();
+      const merged: AppDatabase = {
+        ...seed,
+        ...parsed,
+        version: DB_VERSION,
+        broadcasts: Array.isArray(parsed.broadcasts) ? parsed.broadcasts : seed.broadcasts,
+        liveUpdates: Array.isArray(parsed.liveUpdates) ? parsed.liveUpdates : seed.liveUpdates,
+      };
+      saveDatabase(merged);
+      return merged;
+    }
+    return parsed as AppDatabase;
   } catch {
     return createSeedDatabase();
   }

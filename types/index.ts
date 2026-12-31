@@ -70,9 +70,15 @@ export interface Article {
   id: string;
   slug: string;
   headline: string;
+  headlineHi?: string;
   subheadline: string;
+  subheadlineHi?: string;
   summary: string;
+  summaryHi?: string;
   content: string; // Paragraphs separated by blank lines
+  contentHi?: string;
+  captionEn?: string;
+  captionHi?: string;
   categorySlug: string;
   state: StateCode;
   districtSlug?: string;
@@ -88,6 +94,8 @@ export interface Article {
   isBreaking: boolean;
   isFeatured: boolean;
   isTrending: boolean;
+  isLiveCoverage?: boolean;
+  broadcastId?: string;
   views: number;
   shares: number;
   readTimeMinutes: number;
@@ -99,6 +107,51 @@ export interface Article {
   publishedAt?: string;
   createdAt: string;
   updatedAt: string;
+}
+
+export type BroadcastStatus =
+  | 'draft'
+  | 'scheduled'
+  | 'live'
+  | 'ended'
+  | 'cancelled'
+  | 'offline';
+
+export type StreamProvider = 'youtube' | 'hls' | 'mp4';
+
+export interface LiveBroadcast {
+  id: string;
+  titleEn: string;
+  titleHi: string;
+  descriptionEn: string;
+  descriptionHi: string;
+  categorySlug: string;
+  thumbnail: string;
+  provider: StreamProvider;
+  streamUrl: string;
+  recordingUrl?: string;
+  scheduledAt: string;
+  startedAt?: string;
+  endedAt?: string;
+  durationMinutes: number;
+  status: BroadcastStatus;
+  demoViewerCount: number; // Simulated only - always labeled as demo
+  anchorName: string;
+  isDemoStream: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface LiveUpdate {
+  id: string;
+  broadcastId?: string;
+  titleEn: string;
+  titleHi: string;
+  contentEn: string;
+  contentHi: string;
+  categorySlug: string;
+  relatedArticleSlug?: string;
+  createdAt: string;
 }
 
 export interface Advertisement {
@@ -234,4 +287,6 @@ export interface AppDatabase {
   seo: SeoConfig;
   activities: ActivityLog[];
   newsletterEmails: string[];
+  broadcasts: LiveBroadcast[];
+  liveUpdates: LiveUpdate[];
 }

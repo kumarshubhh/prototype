@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { DEMO_ACCOUNTS } from '@/constants';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
 import { BrandLogo } from '@/components/common/CommonUI';
+import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import { IconShield } from '@/components/common/Icons';
 
 function LoginInner() {
@@ -83,10 +84,15 @@ function LoginInner() {
 
         {/* Right Sign-In Form */}
         <div className="md:col-span-7 p-7 sm:p-10 flex flex-col justify-center">
-          <h2 className="text-2xl font-black text-[#101828]">Sign In to Workspace</h2>
-          <p className="text-xs text-slate-500 mt-1">
-            Enter your demo credentials or click a quick-fill card on the left.
-          </p>
+          <div className="flex items-start justify-between gap-2">
+            <div>
+              <h2 className="text-2xl font-black text-[#101828]">Sign In to Workspace</h2>
+              <p className="text-xs text-slate-500 mt-1">
+                Enter your demo credentials or click a quick-fill card on the left.
+              </p>
+            </div>
+            <LanguageSwitcher compact />
+          </div>
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>

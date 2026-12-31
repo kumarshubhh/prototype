@@ -4,10 +4,12 @@ import React from 'react';
 import Link from 'next/link';
 import { STATUS_META } from '@/constants';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { useI18n } from '@/i18n/hooks';
 import type { AdPlacement, ArticleStatus } from '@/types';
 import { IconAlertTriangle, IconCheckCircle, IconX } from './Icons';
 
 export function BrandLogo({ compact = false, dark = false }: { compact?: boolean; dark?: boolean }) {
+  const { t } = useI18n();
   return (
     <Link href="/" className="inline-flex items-center gap-2.5 group shrink-0">
       <div className="relative flex h-10 w-10 items-center justify-center rounded-lg bg-[#1746A2] text-white shadow-sm ring-1 ring-white/15">
@@ -19,11 +21,11 @@ export function BrandLogo({ compact = false, dark = false }: { compact?: boolean
       <div className="flex flex-col leading-none">
         <div className="flex items-center gap-1.5">
           <span className={`font-black tracking-tight ${compact ? 'text-base' : 'text-lg sm:text-xl'} ${dark ? 'text-white' : 'text-[#101828]'}`}>
-            E NEWS <span className="text-[#E31B32]">24</span>
+            {t.brand.name}
           </span>
         </div>
         <span className={`text-[10px] font-bold tracking-[0.16em] uppercase mt-0.5 ${dark ? 'text-blue-200' : 'text-[#1746A2]'}`}>
-          UK AND UP
+          {t.brand.subtitle}
         </span>
       </div>
     </Link>
@@ -31,10 +33,11 @@ export function BrandLogo({ compact = false, dark = false }: { compact?: boolean
 }
 
 export function StatusBadge({ status }: { status: ArticleStatus }) {
+  const { t } = useI18n();
   const meta = STATUS_META[status];
   return (
     <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${meta.bg} ${meta.text} ${meta.border}`}>
-      {meta.label}
+      {t.dashboard.status[status] ?? meta.label}
     </span>
   );
 }

@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { FONT_SIZE_CLASSES, STATE_META, type FontSizeKey } from '@/constants';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { pickBilingualText, useI18n } from '@/i18n/hooks';
 import { AdBanner, EmptyState } from '@/components/common/CommonUI';
 import { ArticleCard } from '@/components/news/ArticleCard';
 import {
@@ -30,6 +31,7 @@ export function ArticleDetailClient({ slug }: { slug: string }) {
     addComment,
     toast,
   } = useAppStore();
+  const { lang, t } = useI18n();
 
   const [progress, setProgress] = useState(0);
   const [commentName, setCommentName] = useState('');
@@ -82,6 +84,11 @@ export function ArticleDetailClient({ slug }: { slug: string }) {
     ? db.districts.find((d) => d.slug === article.districtSlug)
     : undefined;
   const saved = isBookmarked(article.id);
+  const headlineObj = pickBilingualText(lang, article.headline, article.headlineHi);
+  const subObj = pickBilingualText(lang, article.subheadline, article.subheadlineHi);
+  const summaryObj = pickBilingualText(lang, article.summary, article.summaryHi);
+  const bodyObj = pickBilingualText(lang, article.content, article.contentHi);
+  const showFallbackNotice = lang === 'hi' && (headlineObj.isFallback || bodyObj.isFallback);
 
   const related = db.articles
     .filter(
@@ -205,12 +212,30 @@ export function ArticleDetailClient({ slug }: { slug: string }) {
               )}
             </div>
 
+            {showFallbackNotice && (
+              <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-900">
+                {t.article.translationNotice}
+              </div>
+            )}
+
+            {article.isLiveCoverage && (
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5">
+                <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase text-[#E31B32]">
+                  <span className="h-2 w-2 rounded-full bg-[#E31B32] animate-pulse" />
+                  {t.article.liveCoverage}
+                </span>
+                <Link href="/live" className="rounded-lg bg-[#E31B32] px-3 py-1 text-[11px] font-bold text-white hover:bg-red-700">
+                  {t.article.watchLinkedBroadcast} →
+                </Link>
+              </div>
+            )}
+
             <h1 className="text-2xl sm:text-4xl font-black text-[#101828] leading-tight">
-              {article.headline}
+              {headlineObj.text}
             </h1>
-            {article.subheadline && (
+            {subObj.text && (
               <p className="mt-3 text-base sm:text-lg font-medium text-slate-600 leading-snug">
-                {article.subheadline}
+                {subObj.text}
               </p>
             )}
 
@@ -301,12 +326,12 @@ export function ArticleDetailClient({ slug }: { slug: string }) {
 
             {/* Summary Highlight */}
             <div className="mt-6 rounded-xl border-l-4 border-[#1746A2] bg-blue-50/60 p-4">
-              <p className="text-sm font-semibold text-[#101828] leading-relaxed">{article.summary}</p>
+              <p className="text-sm font-semibold text-[#101828] leading-relaxed">{summaryObj.text}</p>
             </div>
 
             {/* Body */}
-            <div className={`editorial-prose mt-6 text-slate-800 ${FONT_SIZE_CLASSES[fontSize]}`}>
-              {article.content.split(/\n\s*\n/).map((para, i) => (
+            <div className={`editorial-prose mt-6 text-slate-800 ${FONT_SIZE_CLASSES[fontSize]} ${lang === 'hi' ? 'leading-[1.95]' : ''}`}>
+              {bodyObj.text.split(/\n\s*\n/).map((para, i) => (
                 <p key={i}>{para}</p>
               ))}
             </div>

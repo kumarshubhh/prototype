@@ -3,13 +3,16 @@
 import React, { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { pickBilingualText, useI18n } from '@/i18n/hooks';
 import { AdBanner, SectionHeading } from '@/components/common/CommonUI';
 import { ArticleCard } from '@/components/news/ArticleCard';
+import { LiveSectionHome } from '@/components/live/LiveSectionHome';
 import { IconFlame, IconMapPin, IconPlay, IconSmartphone } from '@/components/common/Icons';
 import { formatCompactNumber } from '@/lib/utils/format';
 
 export function HomepageClient() {
   const { db } = useAppStore();
+  const { lang, t } = useI18n();
   const [districtTab, setDistrictTab] = useState<'UP' | 'UK'>('UP');
 
   const published = useMemo(
@@ -96,9 +99,9 @@ export function HomepageClient() {
               <div className="flex items-center justify-between border-b-2 border-[#E31B32] pb-2 mb-3">
                 <h2 className="flex items-center gap-1.5 text-sm font-black uppercase tracking-wider text-[#101828]">
                   <IconFlame size={15} className="text-[#E31B32]" />
-                  Trending Now
+                  {t.home.trendingNow}
                 </h2>
-                <span className="text-[10px] font-bold text-slate-400">TOP READS</span>
+                <span className="text-[10px] font-bold text-slate-400">{t.home.topReads}</span>
               </div>
               <div className="divide-y divide-slate-100">
                 {trendingArticles.map((art, i) => (
@@ -108,10 +111,10 @@ export function HomepageClient() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-extrabold text-[#101828] group-hover:text-[#1746A2] line-clamp-2 leading-snug">
-                        {art.headline}
+                        {pickBilingualText(lang, art.headline, art.headlineHi).text}
                       </p>
                       <p className="text-[10px] text-slate-400 mt-1">
-                        {formatCompactNumber(art.views)} views • {art.reporterName}
+                        {formatCompactNumber(art.views)} {t.article.views} • {art.reporterName}
                       </p>
                     </div>
                   </Link>
@@ -131,24 +134,27 @@ export function HomepageClient() {
                   <IconSmartphone size={22} />
                 </div>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-blue-200">Android App Preview</p>
-                  <h3 className="text-sm font-black">Experience E NEWS 24 Mobile</h3>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-blue-200">{t.nav.appPreview}</p>
+                  <h3 className="text-sm font-black">{t.home.appPromoTitle}</h3>
                 </div>
               </div>
               <p className="mt-2.5 text-xs text-blue-100/90">
-                Interactive phone preview demonstrating the proposed React Native reader app with dark mode, offline bookmarks & district feeds.
+                {t.home.appPromoSubtitle}
               </p>
               <span className="mt-3 inline-block rounded-lg bg-[#E31B32] px-3 py-1.5 text-[11px] font-bold group-hover:bg-red-700 transition-colors">
-                Launch Phone Preview →
+                {t.home.launchPreview} →
               </span>
             </Link>
           </aside>
         </section>
       )}
 
+      {/* DEDICATED LIVE NEWS BROADCAST SECTION */}
+      <LiveSectionHome />
+
       {/* LATEST NEWS STRIP */}
       <section>
-        <SectionHeading title="Latest News" hindi="ताज़ा ख़बरें" accent="#E31B32" href="/search" linkLabel="Explore All" />
+        <SectionHeading title={t.home.latestNews} hindi={t.home.latestHindi} accent="#E31B32" href="/search" linkLabel={t.home.exploreAll} />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {latestNews.map((art) => (
             <ArticleCard key={art.id} article={art} />
@@ -160,11 +166,11 @@ export function HomepageClient() {
       {enabledSections.up !== false && (
         <section>
           <SectionHeading
-            title="Uttar Pradesh Bureau"
-            hindi="उत्तर प्रदेश की प्रमुख ख़बरें (75 ज़िले)"
+            title={t.home.upBureau}
+            hindi={t.home.upSubtitle}
             accent="#1746A2"
             href="/state/uttar-pradesh"
-            linkLabel="All UP News"
+            linkLabel={t.home.allUpNews}
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {upNews.map((art) => (
@@ -178,11 +184,11 @@ export function HomepageClient() {
       {enabledSections.uk !== false && (
         <section>
           <SectionHeading
-            title="Uttarakhand Bureau"
-            hindi="उत्तराखंड — गढ़वाल व कुमाऊं (13 ज़िले)"
+            title={t.home.ukBureau}
+            hindi={t.home.ukSubtitle}
             accent="#0D9488"
             href="/state/uttarakhand"
-            linkLabel="All UK News"
+            linkLabel={t.home.allUkNews}
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {ukNews.map((art) => (
@@ -199,10 +205,10 @@ export function HomepageClient() {
             <div>
               <h2 className="text-lg sm:text-xl font-black text-[#101828] flex items-center gap-2">
                 <IconMapPin size={20} className="text-[#E31B32]" />
-                District-wise News Coverage
+                {t.home.districtCoverage}
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Jump directly into hyperlocal feeds across all 75 Uttar Pradesh and 13 Uttarakhand districts.
+                {t.home.districtSubtitle}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -259,7 +265,7 @@ export function HomepageClient() {
       {enabledSections.national !== false && (
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <div>
-            <SectionHeading title="National News" hindi="देश की ख़बरें" accent="#1E3A8A" href="/national" />
+            <SectionHeading title={t.home.nationalNews} accent="#1E3A8A" href="/national" linkLabel={t.home.viewAll} />
             <div className="space-y-3">
               {nationalNews.map((art) => (
                 <ArticleCard key={art.id} article={art} variant="horizontal" />
@@ -267,7 +273,7 @@ export function HomepageClient() {
             </div>
           </div>
           <div>
-            <SectionHeading title="International News" hindi="विदेश की ख़बरें" accent="#0E7490" href="/international" />
+            <SectionHeading title={t.home.internationalNews} accent="#0E7490" href="/international" linkLabel={t.home.viewAll} />
             <div className="space-y-3">
               {intlNews.map((art) => (
                 <ArticleCard key={art.id} article={art} variant="horizontal" />
@@ -326,7 +332,7 @@ export function HomepageClient() {
       {/* VIDEO NEWS */}
       {enabledSections.videos !== false && (
         <section>
-          <SectionHeading title="Video News" hindi="वीडियो समाचार व ग्राउंड रिपोर्ट" accent="#E31B32" href="/videos" />
+          <SectionHeading title={t.home.videoNews} accent="#E31B32" href="/videos" linkLabel={t.home.viewAll} />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {db.videos.slice(0, 4).map((vid) => (
               <Link
@@ -365,7 +371,7 @@ export function HomepageClient() {
       {/* PHOTO GALLERY */}
       {enabledSections.gallery !== false && (
         <section>
-          <SectionHeading title="Photo Gallery" hindi="तस्वीरों में ख़बरें" accent="#1746A2" href="/gallery" />
+          <SectionHeading title={t.home.photoGallery} accent="#1746A2" href="/gallery" linkLabel={t.home.viewAll} />
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {db.gallery.slice(0, 6).map((item) => (
               <Link

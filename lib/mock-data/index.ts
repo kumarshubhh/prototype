@@ -14,6 +14,7 @@ import {
   SEED_SEO,
   SEED_VIDEOS,
 } from './extras';
+import { SEED_BROADCASTS, SEED_LIVE_UPDATES } from './live';
 import { SEED_REPORTERS } from './reporters';
 import { SEED_USERS } from './users';
 
@@ -35,5 +36,7 @@ export function createSeedDatabase(): AppDatabase {
     seo: SEED_SEO,
     activities: SEED_ACTIVITIES,
     newsletterEmails: ['editor.alert@example.com', 'lucknow.reader@example.com'],
+    broadcasts: SEED_BROADCASTS,
+    liveUpdates: SEED_LIVE_UPDATES,
   });
 }

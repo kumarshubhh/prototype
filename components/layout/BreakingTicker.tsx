@@ -3,10 +3,12 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { useI18n } from '@/i18n/hooks';
 import { IconFlame, IconPause, IconPlay } from '@/components/common/Icons';
 
 export function BreakingTicker() {
   const { db } = useAppStore();
+  const { t } = useI18n();
   const [paused, setPaused] = useState(false);
 
   if (!db.homepage.tickerEnabled || db.homepage.breakingHeadlines.length === 0) return null;
@@ -18,7 +20,7 @@ export function BreakingTicker() {
       <div className="mx-auto flex max-w-7xl items-center">
         <div className="flex shrink-0 items-center gap-1.5 bg-[#101828] px-3 sm:px-4 py-2 text-[11px] font-black uppercase tracking-widest">
           <IconFlame size={13} className="text-[#E31B32]" />
-          <span>Breaking</span>
+          <span>{t.ticker.breaking}</span>
         </div>
         <div className="relative flex-1 overflow-hidden py-2">
           <div className={`ticker-track ${paused ? 'paused' : ''}`}>
@@ -37,10 +39,10 @@ export function BreakingTicker() {
         <button
           onClick={() => setPaused((p) => !p)}
           className="shrink-0 flex items-center gap-1 bg-red-800/70 hover:bg-red-900 px-3 py-2 text-[11px] font-bold transition-colors"
-          aria-label={paused ? 'Resume breaking news ticker' : 'Pause breaking news ticker'}
+          aria-label={paused ? t.ticker.resume : t.ticker.pause}
         >
           {paused ? <IconPlay size={13} /> : <IconPause size={13} />}
-          <span className="hidden sm:inline">{paused ? 'Resume' : 'Pause'}</span>
+          <span className="hidden sm:inline">{paused ? t.ticker.resume : t.ticker.pause}</span>
         </button>
       </div>
     </div>

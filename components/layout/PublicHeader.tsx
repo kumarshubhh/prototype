@@ -3,9 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { PRIMARY_NAV_ITEMS } from '@/constants';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { useI18n } from '@/i18n/hooks';
 import { BrandLogo } from '@/components/common/CommonUI';
+import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import {
   IconBell,
   IconBookmark,
@@ -14,6 +15,7 @@ import {
   IconSearch,
   IconSmartphone,
   IconUser,
+  IconVideo,
   IconX,
 } from '@/components/common/Icons';
 import { BreakingTicker } from './BreakingTicker';
@@ -23,6 +25,7 @@ export function PublicHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const { db, currentUser, logout, bookmarks, markNotificationRead, markAllNotificationsRead } = useAppStore();
+  const { t } = useI18n();
   const [menuOpen, setMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -47,6 +50,26 @@ export function PublicHeader() {
     return () => window.clearInterval(timer);
   }, []);
 
+  const hasLiveBroadcast = db.broadcasts.some((b) => b.status === 'live');
+
+  const navItems = [
+    { label: t.nav.home, href: '/' },
+    { label: t.nav.uttarPradesh, href: '/state/uttar-pradesh' },
+    { label: t.nav.uttarakhand, href: '/state/uttarakhand' },
+    { label: t.nav.districts, href: '/districts' },
+    { label: t.nav.national, href: '/national' },
+    { label: t.nav.international, href: '/international' },
+    { label: t.nav.politics, href: '/category/politics' },
+    { label: t.nav.crime, href: '/category/crime' },
+    { label: t.nav.education, href: '/category/education' },
+    { label: t.nav.sports, href: '/category/sports' },
+    { label: t.nav.business, href: '/category/business' },
+    { label: t.nav.entertainment, href: '/category/entertainment' },
+    { label: t.nav.technology, href: '/category/technology' },
+    { label: t.nav.videos, href: '/videos' },
+    { label: t.nav.gallery, href: '/gallery' },
+  ];
+
   const readerNotifs = db.notifications
     .filter((n) => n.targetRole === 'reader' || n.targetRole === 'all')
     .slice(0, 6);
@@ -66,31 +89,32 @@ export function PublicHeader() {
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <span className="inline-flex items-center gap-1.5 font-semibold text-white shrink-0">
-              <span className="h-2 w-2 rounded-full bg-[#E31B32] animate-pulse" />
-              75 UP + 13 UK Districts
+              <span className="h-2 w-2 rounded-full bg-[#E31B32]" />
+              {t.brand.coverage}
             </span>
             <span className="hidden md:inline text-slate-400 truncate">
-              {dateLabel || 'Wednesday, 30 Dec 2026'}
+              {dateLabel || '31 Dec 2026'}
             </span>
           </div>
           <div className="flex items-center gap-3 shrink-0">
             <Link href="/mobile-app" className="hidden sm:inline-flex items-center gap-1 text-blue-300 hover:text-white font-semibold">
               <IconSmartphone size={12} />
-              <span>App Preview</span>
+              <span>{t.nav.appPreview}</span>
             </Link>
-            <Link href="/admin" className="hover:text-white font-semibold">
-              Admin CMS
+            <Link href="/admin" className="hidden sm:inline hover:text-white font-semibold">
+              {t.nav.adminCms}
             </Link>
-            <Link href="/reporter" className="hover:text-white font-semibold">
-              Reporter Panel
+            <Link href="/reporter" className="hidden sm:inline hover:text-white font-semibold">
+              {t.nav.reporterPanel}
             </Link>
+            <LanguageSwitcher dark compact />
           </div>
         </div>
       </div>
 
       {/* Main masthead */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3">
+        <div className="flex items-center gap-2.5">
           <button
             onClick={() => setMenuOpen(true)}
             className="lg:hidden rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100"
@@ -108,13 +132,13 @@ export function PublicHeader() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search news, districts (Lucknow, Dehradun...)"
+              placeholder={t.nav.searchPlaceholder}
               className="w-full rounded-full border border-slate-300 bg-[#F5F7FB] pl-4 pr-11 py-2 text-xs sm:text-sm text-[#101828] placeholder:text-slate-400 focus:border-[#1746A2] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1746A2]/15"
             />
             <button
               type="submit"
               className="absolute right-1.5 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full bg-[#1746A2] text-white hover:bg-[#E31B32] transition-colors"
-              aria-label="Search news"
+              aria-label={t.common.search}
             >
               <IconSearch size={14} />
             </button>
@@ -122,14 +146,31 @@ export function PublicHeader() {
         </form>
 
         {/* Right actions */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {/* Prominent Live TV button (pulses red ONLY when broadcast is actively live) */}
+          <Link
+            href="/live"
+            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 sm:px-3 py-2 text-[11px] font-black uppercase tracking-wide transition-colors ${
+              hasLiveBroadcast
+                ? 'bg-[#E31B32] text-white shadow-sm hover:bg-red-700'
+                : 'border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100'
+            }`}
+          >
+            {hasLiveBroadcast ? (
+              <span className="h-2 w-2 rounded-full bg-white animate-pulse" />
+            ) : (
+              <IconVideo size={14} />
+            )}
+            <span className="hidden xs:inline">{t.nav.liveTv}</span>
+          </Link>
+
           <Link
             href="/bookmarks"
             className="relative inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
-            aria-label="Saved bookmarks"
+            aria-label={t.nav.saved}
           >
             <IconBookmark size={16} className="text-[#1746A2]" />
-            <span className="hidden sm:inline">Saved</span>
+            <span className="hidden xl:inline">{t.nav.saved}</span>
             {bookmarks.length > 0 && (
               <span className="ml-0.5 rounded-full bg-[#E31B32] px-1.5 text-[10px] font-bold text-white">
                 {bookmarks.length}
@@ -154,17 +195,17 @@ export function PublicHeader() {
             {notifOpen && (
               <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-slate-200 bg-white shadow-2xl z-50 overflow-hidden">
                 <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50 px-4 py-2.5">
-                  <span className="text-xs font-extrabold text-[#101828]">News Alerts (Demo)</span>
+                  <span className="text-xs font-extrabold text-[#101828]">{t.nav.alertsTitle}</span>
                   <button
                     onClick={() => markAllNotificationsRead('reader')}
                     className="text-[11px] font-bold text-[#1746A2] hover:underline"
                   >
-                    Mark all read
+                    {t.nav.markAllRead}
                   </button>
                 </div>
                 <div className="max-h-72 overflow-y-auto divide-y divide-slate-100">
                   {readerNotifs.length === 0 ? (
-                    <p className="p-4 text-xs text-slate-500 text-center">No alerts yet.</p>
+                    <p className="p-4 text-xs text-slate-500 text-center">{t.nav.noAlerts}</p>
                   ) : (
                     readerNotifs.map((n) => (
                       <button
@@ -193,12 +234,12 @@ export function PublicHeader() {
                 className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-[#1746A2] px-3 py-2 text-xs font-bold text-white hover:bg-[#10347A]"
               >
                 <IconUser size={14} />
-                <span className="max-w-[90px] truncate">{currentUser.name.split(' ')[0]}</span>
+                <span className="max-w-[80px] truncate">{currentUser.name.split(' ')[0]}</span>
               </Link>
               <button
                 onClick={logout}
                 className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-red-50 hover:text-[#E31B32]"
-                aria-label="Logout"
+                aria-label={t.nav.logout}
               >
                 <IconLogOut size={16} />
               </button>
@@ -209,7 +250,7 @@ export function PublicHeader() {
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#1746A2] px-3 py-2 text-xs font-bold text-white hover:bg-[#10347A] transition-colors"
             >
               <IconUser size={14} />
-              <span>Login</span>
+              <span className="hidden sm:inline">{t.nav.login}</span>
             </Link>
           )}
         </div>
@@ -218,7 +259,7 @@ export function PublicHeader() {
       {/* Category navigation strip */}
       <nav className="border-t border-slate-200 bg-[#1746A2] text-white hidden lg:block">
         <div className="mx-auto flex max-w-7xl items-center gap-0.5 overflow-x-auto no-scrollbar px-4">
-          {PRIMARY_NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
@@ -234,6 +275,19 @@ export function PublicHeader() {
               </Link>
             );
           })}
+          <Link
+            href="/live"
+            className={`ml-auto whitespace-nowrap px-3.5 py-2.5 text-xs font-black tracking-wide inline-flex items-center gap-1.5 ${
+              pathname.startsWith('/live')
+                ? 'bg-[#E31B32] text-white'
+                : hasLiveBroadcast
+                ? 'bg-red-600 text-white hover:bg-[#E31B32]'
+                : 'text-blue-100 hover:bg-white/10'
+            }`}
+          >
+            {hasLiveBroadcast && <span className="h-2 w-2 rounded-full bg-white animate-pulse" />}
+            {t.nav.liveTv}
+          </Link>
         </div>
       </nav>
 
@@ -251,22 +305,36 @@ export function PublicHeader() {
                 <IconX size={20} />
               </button>
             </div>
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-slate-100 bg-slate-50">
+              <span className="text-[11px] font-bold text-slate-600">Language / भाषा</span>
+              <LanguageSwitcher compact />
+            </div>
             <form onSubmit={handleSearch} className="p-3 border-b border-slate-100">
               <div className="relative">
                 <input
                   type="search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search news or district..."
+                  placeholder={t.nav.searchPlaceholder}
                   className="w-full rounded-lg border border-slate-300 bg-slate-50 pl-3 pr-9 py-2 text-xs"
                 />
-                <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 text-[#1746A2]" aria-label="Search">
+                <button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 text-[#1746A2]" aria-label={t.common.search}>
                   <IconSearch size={16} />
                 </button>
               </div>
             </form>
             <div className="flex-1 overflow-y-auto py-2">
-              {PRIMARY_NAV_ITEMS.map((item) => (
+              <Link
+                href="/live"
+                onClick={() => setMenuOpen(false)}
+                className={`mx-3 mb-2 flex items-center justify-center gap-2 rounded-lg py-2.5 text-xs font-black uppercase ${
+                  hasLiveBroadcast ? 'bg-[#E31B32] text-white' : 'bg-slate-100 text-slate-700'
+                }`}
+              >
+                {hasLiveBroadcast && <span className="h-2 w-2 rounded-full bg-white animate-pulse" />}
+                {t.nav.liveTv}
+              </Link>
+              {navItems.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -280,13 +348,13 @@ export function PublicHeader() {
               ))}
               <div className="mt-4 border-t border-slate-100 pt-3 px-4 space-y-2">
                 <Link href="/mobile-app" onClick={() => setMenuOpen(false)} className="block rounded-lg bg-blue-50 px-3 py-2 text-xs font-bold text-[#1746A2]">
-                  Android App Preview
+                  {t.nav.appPreview}
                 </Link>
                 <Link href="/admin" onClick={() => setMenuOpen(false)} className="block rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800">
-                  Admin CMS Dashboard
+                  {t.nav.adminCms}
                 </Link>
                 <Link href="/reporter" onClick={() => setMenuOpen(false)} className="block rounded-lg bg-slate-100 px-3 py-2 text-xs font-bold text-slate-800">
-                  Reporter Panel
+                  {t.nav.reporterPanel}
                 </Link>
               </div>
             </div>

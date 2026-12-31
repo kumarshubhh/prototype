@@ -8,6 +8,10 @@ const BASE = 'https://enews24ukandup.demo';
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages = [
     '',
+    '/live',
+    '/live/schedule',
+    '/live/archive',
+    '/live/updates',
     '/districts',
     '/national',
     '/international',

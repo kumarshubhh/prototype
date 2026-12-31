@@ -4,12 +4,15 @@ import React, { Suspense, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { useI18n } from '@/i18n/hooks';
 import { BrandLogo } from '@/components/common/CommonUI';
+import { LanguageSwitcher } from '@/components/common/LanguageSwitcher';
 import type { UserRole } from '@/types';
 import {
   IconBarChart,
   IconBell,
   IconChevronRight,
+  IconClock,
   IconEdit,
   IconFolder,
   IconHome,
@@ -89,9 +92,38 @@ function DashboardShellInner({
   const pathname = usePathname();
   const router = useRouter();
   const { db, hydrated, currentUser, logout } = useAppStore();
+  const { t } = useI18n();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const navItems = role === 'admin' ? ADMIN_NAV : REPORTER_NAV;
+  const hasLive = db.broadcasts.some((b) => b.status === 'live');
+
+  const navItems = role === 'admin'
+    ? [
+        { label: t.dashboard.adminNav.dashboard, href: '/admin', icon: IconLayout },
+        { label: t.dashboard.adminNav.news, href: '/admin/news', icon: IconNewspaper },
+        { label: t.dashboard.adminNav.addNews, href: '/admin/news/new', icon: IconPlus },
+        { label: t.dashboard.adminNav.live, href: '/admin/live', icon: IconVideo, isLiveDot: hasLive },
+        { label: t.dashboard.adminNav.liveSchedule, href: '/admin/live/schedule', icon: IconClock },
+        { label: t.dashboard.adminNav.liveUpdates, href: '/admin/live/updates', icon: IconMegaphone },
+        { label: t.dashboard.adminNav.categories, href: '/admin/categories', icon: IconMapPin },
+        { label: t.dashboard.adminNav.reporters, href: '/admin/reporters', icon: IconUsers },
+        { label: t.dashboard.adminNav.media, href: '/admin/media', icon: IconFolder },
+        { label: t.dashboard.adminNav.ads, href: '/admin/ads', icon: IconMegaphone },
+        { label: t.dashboard.adminNav.homepage, href: '/admin/homepage', icon: IconHome },
+        { label: t.dashboard.adminNav.videos, href: '/admin/videos', icon: IconVideo },
+        { label: t.dashboard.adminNav.gallery, href: '/admin/gallery', icon: IconImage },
+        { label: t.dashboard.adminNav.comments, href: '/admin/comments', icon: IconMessage },
+        { label: t.dashboard.adminNav.notifications, href: '/admin/notifications', icon: IconBell },
+        { label: t.dashboard.adminNav.analytics, href: '/admin/analytics', icon: IconBarChart },
+        { label: t.dashboard.adminNav.settings, href: '/admin/settings', icon: IconSettings },
+      ]
+    : [
+        { label: t.dashboard.reporterNav.dashboard, href: '/reporter', icon: IconLayout },
+        { label: t.dashboard.reporterNav.submit, href: '/reporter/submit', icon: IconEdit },
+        { label: t.dashboard.reporterNav.articles, href: '/reporter/articles', icon: IconNewspaper },
+        { label: t.dashboard.reporterNav.notifications, href: '/reporter/notifications', icon: IconBell },
+        { label: t.dashboard.reporterNav.profile, href: '/reporter/profile', icon: IconUser },
+      ];
 
   const pendingCount = db.articles.filter((a) => a.status === 'pending').length;
   const unreadNotifs = db.notifications.filter(
@@ -278,6 +310,7 @@ function DashboardShellInner({
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <LanguageSwitcher compact />
             <Link
               href={role === 'admin' ? '/admin/notifications' : '/reporter/notifications'}
               className="relative rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50"

@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useAppStore } from '@/components/providers/AppStoreProvider';
+import { pickBilingualText, useI18n } from '@/i18n/hooks';
 import { formatCompactNumber, formatRelativeTime } from '@/lib/utils/format';
 import type { Article } from '@/types';
 import { IconBookmark, IconClock, IconEye, IconFlame, IconMapPin } from '@/components/common/Icons';
@@ -15,11 +16,16 @@ export function ArticleCard({
   variant?: 'hero' | 'featured' | 'horizontal' | 'compact' | 'grid';
 }) {
   const { db, isBookmarked, toggleBookmark } = useAppStore();
+  const { lang, t } = useI18n();
   const cat = db.categories.find((c) => c.slug === article.categorySlug);
   const dist = article.districtSlug
     ? db.districts.find((d) => d.slug === article.districtSlug)
     : undefined;
   const saved = isBookmarked(article.id);
+  const headline = pickBilingualText(lang, article.headline, article.headlineHi).text;
+  const summary = pickBilingualText(lang, article.summary, article.summaryHi).text;
+  const catName = lang === 'hi' ? cat?.hindiName || cat?.name || article.categorySlug : cat?.name || article.categorySlug;
+  const distName = dist ? (lang === 'hi' ? dist.hindiName || dist.name : dist.name) : undefined;
 
   const handleBookmark = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -59,10 +65,10 @@ export function ArticleCard({
             )}
           </div>
           <h2 className="text-xl sm:text-3xl font-black text-white leading-tight group-hover:text-blue-200 transition-colors">
-            {article.headline}
+            {headline}
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-slate-200 line-clamp-2 max-w-2xl">
-            {article.summary}
+            {summary}
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
             <div className="flex items-center gap-3">
@@ -107,13 +113,14 @@ export function ArticleCard({
         <div className="flex flex-1 flex-col justify-between min-w-0">
           <div>
             <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
-              <span style={{ color: cat?.color ?? '#1746A2' }}>{cat?.name ?? article.categorySlug}</span>
-              {dist && <span className="text-slate-400">• {dist.name}</span>}
+              <span style={{ color: cat?.color ?? '#1746A2' }}>{catName}</span>
+              {distName && <span className="text-slate-400">• {distName}</span>}
+              {article.isLiveCoverage && <span className="rounded bg-[#E31B32] px-1.5 text-[9px] text-white">{t.article.liveCoverage}</span>}
             </div>
             <h3 className="mt-1 text-sm font-extrabold text-[#101828] leading-snug line-clamp-2 group-hover:text-[#1746A2] transition-colors">
-              {article.headline}
+              {headline}
             </h3>
-            <p className="mt-1 hidden sm:block text-xs text-slate-500 line-clamp-1">{article.summary}</p>
+            <p className="mt-1 hidden sm:block text-xs text-slate-500 line-clamp-1">{summary}</p>
           </div>
           <div className="mt-2 flex items-center justify-between text-[11px] text-slate-400">
             <span className="inline-flex items-center gap-1"><IconClock size={11} /> {formatRelativeTime(article.publishedAt ?? article.createdAt)}</span>
@@ -143,10 +150,10 @@ export function ArticleCard({
         />
         <div className="min-w-0 flex-1">
           <h4 className="text-xs font-bold text-[#101828] leading-snug line-clamp-2 group-hover:text-[#1746A2] transition-colors">
-            {article.headline}
+            {headline}
           </h4>
           <p className="mt-1 text-[10px] text-slate-400 flex items-center gap-2">
-            <span>{dist?.name ?? cat?.name ?? 'News'}</span>
+            <span>{distName ?? catName}</span>
             <span>•</span>
             <span>{formatRelativeTime(article.publishedAt ?? article.createdAt)}</span>
           </p>
@@ -191,15 +198,15 @@ export function ArticleCard({
         </button>
       </div>
       <div className="flex flex-1 flex-col p-4">
-        {dist && (
+        {distName && (
           <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#1746A2] mb-1">
-            <IconMapPin size={10} /> {dist.name}
+            <IconMapPin size={10} /> {distName}
           </span>
         )}
         <h3 className={`font-extrabold text-[#101828] leading-snug group-hover:text-[#1746A2] transition-colors line-clamp-2 ${variant === 'featured' ? 'text-base' : 'text-sm'}`}>
-          {article.headline}
+          {headline}
         </h3>
-        <p className="mt-1.5 text-xs text-slate-500 line-clamp-2 flex-1">{article.summary}</p>
+        <p className="mt-1.5 text-xs text-slate-500 line-clamp-2 flex-1">{summary}</p>
         <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-400">
           <span className="truncate font-medium text-slate-600">{article.reporterName}</span>
           <span className="shrink-0 inline-flex items-center gap-1">

@@ -26,6 +26,8 @@ import type {
   District,
   GalleryItem,
   HomepageConfig,
+  LiveBroadcast,
+  LiveUpdate,
   MediaAsset,
   NotificationItem,
   Reporter,
@@ -120,6 +122,22 @@ interface AppStoreValue {
   updateHomepageConfig: (patch: Partial<HomepageConfig>) => void;
   updateSeoConfig: (patch: Partial<SeoConfig>) => void;
 
+  // Live Broadcasting & Updates
+  upsertBroadcast: (
+    b: Omit<LiveBroadcast, 'id' | 'createdAt' | 'updatedAt' | 'demoViewerCount'> & {
+      id?: string;
+      demoViewerCount?: number;
+    }
+  ) => ActionResult<LiveBroadcast>;
+  deleteBroadcast: (id: string) => void;
+  startBroadcastLive: (id: string) => ActionResult<LiveBroadcast>;
+  endBroadcastLive: (id: string) => ActionResult<LiveBroadcast>;
+  cancelBroadcast: (id: string) => void;
+  upsertLiveUpdate: (
+    u: Omit<LiveUpdate, 'id' | 'createdAt'> & { id?: string }
+  ) => ActionResult<LiveUpdate>;
+  deleteLiveUpdate: (id: string) => void;
+
   // Demo Controls
   resetDemoData: () => void;
   restoreSampleArticles: () => void;
@@ -152,6 +170,16 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     setBookmarks(loadBookmarks());
     setFontSizeState(loadFontSize());
     setHydrated(true);
+
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === 'enews24_demo_db_v1') {
+        setDb(loadDatabase());
+      } else if (e.key === 'enews24_demo_bookmarks_v1') {
+        setBookmarks(loadBookmarks());
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
 
   const toast = useCallback((title: string, tone: ToastItem['tone'] = 'info', message?: string) => {
@@ -990,6 +1018,217 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     [commitDb, toast]
   );
 
+  // Live Broadcasting & Updates
+  const upsertBroadcast = useCallback(
+    (
+      input: Omit<LiveBroadcast, 'id' | 'createdAt' | 'updatedAt' | 'demoViewerCount'> & {
+        id?: string;
+        demoViewerCount?: number;
+      }
+    ): ActionResult<LiveBroadcast> => {
+      if (!input.titleEn.trim() && !input.titleHi.trim()) {
+        return { ok: false, error: 'Broadcast title is required.' };
+      }
+      if (!/^https?:\/\/.+/i.test(input.streamUrl.trim())) {
+        return { ok: false, error: 'Please enter a valid http(s) stream URL.' };
+      }
+      const now = new Date().toISOString();
+      if (input.id) {
+        const existing = db.broadcasts.find((b) => b.id === input.id);
+        if (!existing) return { ok: false, error: 'Broadcast not found.' };
+        const updated: LiveBroadcast = {
+          ...existing,
+          ...input,
+          id: existing.id,
+          demoViewerCount: input.demoViewerCount ?? existing.demoViewerCount,
+          updatedAt: now,
+        };
+        commitDb((prev) => ({
+          ...prev,
+          broadcasts: prev.broadcasts.map((b) => {
+            if (b.id === updated.id) return updated;
+            // Enforce single active live broadcast
+            if (updated.status === 'live' && b.status === 'live') {
+              return { ...b, status: 'ended', endedAt: now, updatedAt: now };
+            }
+            return b;
+          }),
+          activities: [
+            makeActivity(currentUser?.name ?? 'Admin', currentUser?.role ?? 'admin', 'Updated Broadcast', updated.titleEn),
+            ...prev.activities.slice(0, 29),
+          ],
+        }));
+        toast('Broadcast updated', 'success');
+        return { ok: true, data: updated };
+      }
+      const created: LiveBroadcast = {
+        ...input,
+        id: generateId('brd'),
+        demoViewerCount: input.status === 'live' ? input.demoViewerCount ?? 420 : 0,
+        startedAt: input.status === 'live' ? now : undefined,
+        createdAt: now,
+        updatedAt: now,
+      };
+      commitDb((prev) => ({
+        ...prev,
+        broadcasts: [
+          created,
+          ...prev.broadcasts.map((b) =>
+            created.status === 'live' && b.status === 'live'
+              ? { ...b, status: 'ended' as const, endedAt: now, updatedAt: now }
+              : b
+          ),
+        ],
+        activities: [
+          makeActivity(currentUser?.name ?? 'Admin', currentUser?.role ?? 'admin', 'Created Broadcast', created.titleEn),
+          ...prev.activities.slice(0, 29),
+        ],
+      }));
+      toast('Broadcast created', 'success');
+      return { ok: true, data: created };
+    },
+    [db.broadcasts, currentUser, commitDb, toast]
+  );
+
+  const deleteBroadcast = useCallback(
+    (id: string) => {
+      commitDb((prev) => ({
+        ...prev,
+        broadcasts: prev.broadcasts.filter((b) => b.id !== id),
+      }));
+      toast('Broadcast deleted', 'info');
+    },
+    [commitDb, toast]
+  );
+
+  const startBroadcastLive = useCallback(
+    (id: string): ActionResult<LiveBroadcast> => {
+      const target = db.broadcasts.find((b) => b.id === id);
+      if (!target) return { ok: false, error: 'Broadcast not found.' };
+      if (!/^https?:\/\/.+/i.test(target.streamUrl.trim())) {
+        return { ok: false, error: 'Cannot start live without a valid stream URL.' };
+      }
+      const now = new Date().toISOString();
+      const liveItem: LiveBroadcast = {
+        ...target,
+        status: 'live',
+        startedAt: now,
+        endedAt: undefined,
+        demoViewerCount: target.demoViewerCount > 0 ? target.demoViewerCount : 856,
+        updatedAt: now,
+      };
+      commitDb((prev) => ({
+        ...prev,
+        broadcasts: prev.broadcasts.map((b) => {
+          if (b.id === id) return liveItem;
+          if (b.status === 'live') return { ...b, status: 'ended', endedAt: now, updatedAt: now };
+          return b;
+        }),
+        notifications: [
+          {
+            id: generateId('not'),
+            title: `LIVE NOW: ${target.titleEn}`,
+            message: target.descriptionEn,
+            type: 'breaking',
+            targetRole: 'reader',
+            read: false,
+            createdAt: now,
+          },
+          ...prev.notifications,
+        ],
+        activities: [
+          makeActivity(currentUser?.name ?? 'Admin', currentUser?.role ?? 'admin', 'Started Live Broadcast', target.titleEn),
+          ...prev.activities.slice(0, 29),
+        ],
+      }));
+      toast('Broadcast is now LIVE (demo)', 'success', target.titleEn);
+      return { ok: true, data: liveItem };
+    },
+    [db.broadcasts, currentUser, commitDb, toast]
+  );
+
+  const endBroadcastLive = useCallback(
+    (id: string): ActionResult<LiveBroadcast> => {
+      const target = db.broadcasts.find((b) => b.id === id);
+      if (!target) return { ok: false, error: 'Broadcast not found.' };
+      const now = new Date().toISOString();
+      const ended: LiveBroadcast = {
+        ...target,
+        status: 'ended',
+        endedAt: now,
+        demoViewerCount: 0,
+        updatedAt: now,
+      };
+      commitDb((prev) => ({
+        ...prev,
+        broadcasts: prev.broadcasts.map((b) => (b.id === id ? ended : b)),
+        activities: [
+          makeActivity(currentUser?.name ?? 'Admin', currentUser?.role ?? 'admin', 'Ended Live Broadcast', target.titleEn),
+          ...prev.activities.slice(0, 29),
+        ],
+      }));
+      toast('Live broadcast ended', 'info', target.titleEn);
+      return { ok: true, data: ended };
+    },
+    [db.broadcasts, currentUser, commitDb, toast]
+  );
+
+  const cancelBroadcast = useCallback(
+    (id: string) => {
+      const now = new Date().toISOString();
+      commitDb((prev) => ({
+        ...prev,
+        broadcasts: prev.broadcasts.map((b) =>
+          b.id === id ? { ...b, status: 'cancelled', demoViewerCount: 0, updatedAt: now } : b
+        ),
+      }));
+      toast('Broadcast cancelled', 'warning');
+    },
+    [commitDb, toast]
+  );
+
+  const upsertLiveUpdate = useCallback(
+    (input: Omit<LiveUpdate, 'id' | 'createdAt'> & { id?: string }): ActionResult<LiveUpdate> => {
+      if (!input.titleEn.trim() && !input.titleHi.trim()) {
+        return { ok: false, error: 'Update headline is required.' };
+      }
+      if (input.id) {
+        const existing = db.liveUpdates.find((u) => u.id === input.id);
+        if (!existing) return { ok: false, error: 'Update not found.' };
+        const updated: LiveUpdate = { ...existing, ...input, id: existing.id };
+        commitDb((prev) => ({
+          ...prev,
+          liveUpdates: prev.liveUpdates.map((u) => (u.id === input.id ? updated : u)),
+        }));
+        toast('Live update saved', 'success');
+        return { ok: true, data: updated };
+      }
+      const created: LiveUpdate = {
+        ...input,
+        id: generateId('upd'),
+        createdAt: new Date().toISOString(),
+      };
+      commitDb((prev) => ({
+        ...prev,
+        liveUpdates: [created, ...prev.liveUpdates],
+      }));
+      toast('Live update posted', 'success');
+      return { ok: true, data: created };
+    },
+    [db.liveUpdates, commitDb, toast]
+  );
+
+  const deleteLiveUpdate = useCallback(
+    (id: string) => {
+      commitDb((prev) => ({
+        ...prev,
+        liveUpdates: prev.liveUpdates.filter((u) => u.id !== id),
+      }));
+      toast('Live update deleted', 'info');
+    },
+    [commitDb, toast]
+  );
+
   // Demo Controls
   const resetDemoData = useCallback(() => {
     const fresh = clearDatabase();
@@ -1056,6 +1295,13 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       sendBroadcastNotification,
       updateHomepageConfig,
       updateSeoConfig,
+      upsertBroadcast,
+      deleteBroadcast,
+      startBroadcastLive,
+      endBroadcastLive,
+      cancelBroadcast,
+      upsertLiveUpdate,
+      deleteLiveUpdate,
       resetDemoData,
       restoreSampleArticles,
     }),
@@ -1105,6 +1351,13 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       sendBroadcastNotification,
       updateHomepageConfig,
       updateSeoConfig,
+      upsertBroadcast,
+      deleteBroadcast,
+      startBroadcastLive,
+      endBroadcastLive,
+      cancelBroadcast,
+      upsertLiveUpdate,
+      deleteLiveUpdate,
       resetDemoData,
       restoreSampleArticles,
     ]
